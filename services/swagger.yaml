@@ -1,52 +1,125 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    services: 
-      $ref: "https://smart-data-models.github.io/dataModel.IssueTracking/services/model.yaml#/services"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IssueTracking/services/swagger.yaml
 info:
-  description:  |
-    As per Open311 an entity of type services is an acceptable 311 service request type. A request type can be unique to the city/jurisdiction.
   title: services
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - services
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IssueTracking/services/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IssueTracking/services/examples/example-normalized.jsonld"
+  description: As per Open311 an entity of type services is an acceptable 311 service request type. A request type can be unique to the city/jurisdiction.
+  version: 0.1.0
+externalDocs:
+  description: services data model
+  url: https://github.com/smart-data-models/dataModel.IssueTracking/tree/master/services
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getservicesEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - services
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/services'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IssueTracking/services/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Open311ServiceType:o311:servicetype-guadalajara-sidewalks
+                    type: services
+                    attributes:
+                    - code: ISSUE_TYPE
+                      datatype: singlevaluelist
+                      datatype_description: ''
+                      description: What is the identified problem at the sidewalk?
+                      order: 1
+                      required: true
+                      values:
+                      - key: 123
+                        name: Bump
+                      - key: 124
+                        name: Dirty
+                      variable: true
+                    description: When a sidewalk is broken or dirty allows citizens to request a fix
+                    group: street
+                    jurisdiction_id: www.smartguadalajara.com
+                    keywords: street,sidewalk, cleaning, repair
+                    open311:type: realtime
+                    service_code: '234'
+                    service_name: Aceras
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.IssueTracking/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IssueTracking/services/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Open311ServiceType:o311:servicetype-guadalajara-sidewalks
+                    type: services
+                    attributes:
+                      type: Property
+                      value:
+                      - code: ISSUE_TYPE
+                        description: What is the identified problem at the sidewalk?
+                        datatype: singlevaluelist
+                        required: true
+                        values:
+                        - name: Bump
+                          key: 123
+                        - name: Dirty
+                          key: 124
+                        variable: true
+                        order: 1
+                        datatype_description: ''
+                    description:
+                      type: Property
+                      value: When a sidewalk is broken or dirty allows citizens to request a fix
+                    group:
+                      type: Property
+                      value: street
+                    jurisdiction_id:
+                      type: Property
+                      value: www.smartguadalajara.com
+                    keywords:
+                      type: Property
+                      value: street,sidewalk, cleaning, repair
+                    open311:type:
+                      type: Property
+                      value: realtime
+                    service_code:
+                      type: Property
+                      value: '234'
+                    service_name:
+                      type: Property
+                      value: Aceras
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.IssueTracking/master/context.jsonld
+components:
+  schemas:
+    services:
+      $ref: https://smart-data-models.github.io/dataModel.IssueTracking/services/model.yaml#/services
