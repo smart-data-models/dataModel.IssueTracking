@@ -1,52 +1,147 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    service_requests: 
-      $ref: "https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/model.yaml#/service_requests"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/swagger.yaml
 info:
-  description:  |
-    An entity of type ServiceRequest is an acceptable Open 311 service request. Such entity encompasses all the properties defined by Open 311 at POST Service Request and GET Service Request.
   title: service_requests
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - service_requests
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/examples/example-normalized.jsonld"
+  description: An entity of type ServiceRequest is an acceptable Open 311 service request. Such entity encompasses all the properties defined by Open 311 at POST Service Request and GET Service Request.
+  version: 0.1.0
+externalDocs:
+  description: service_requests data model
+  url: https://github.com/smart-data-models/dataModel.IssueTracking/tree/master/service_requests
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getservice_requestsEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - service_requests
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/service_requests'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/examples/example.jsonld'
+                  value:
+                  - id: service-request:638344
+                    type: service_requests
+                    address_string: Calle San Juan Bautista, 2
+                    agency_responsible: Ayuntamiento de Ciudad
+                    attributes:
+                    - code: ISSUE_TYPE
+                      values:
+                      - key: 1
+                        name: Bordillo
+                    description: Acera en mal estado con bordillo partido en dos
+                    expected_datetime: '2010-04-15T06:37:38-08:00'
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.164485591715449
+                      - 40.62785133667262
+                    media_url: http://exaple.org/media/638344.jpg
+                    requested_datetime: '2010-04-14T06:37:38-08:00'
+                    service_code: '234'
+                    service_name: Aceras
+                    service_request_id: '638344'
+                    status: closed
+                    status_notes: Duplicate request.
+                    updated_datetime: '2010-04-14T06:37:38-08:00'
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.IssueTracking/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Open311ServiceRequest:service-request:638344
+                    type: service_requests
+                    address_string:
+                      type: Property
+                      value: Calle San Juan Bautista, 2
+                    agency_responsible:
+                      type: Property
+                      value: Ayuntamiento de Ciudad
+                    attributes:
+                      type: Property
+                      value:
+                      - code: ISSUE_TYPE
+                        values:
+                        - key: 1
+                          name: Bordillo
+                    description:
+                      type: Property
+                      value: Acera en mal estado con bordillo partido en dos
+                    expected_datetime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': 2010-04-15T06:37:38-08:00Z
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.164485591715449
+                        - 40.62785133667262
+                    media_url:
+                      type: Property
+                      value: http://exaple.org/media/638344.jpg
+                    requested_datetime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2010-04-14T06:37:38-08:00'
+                    service_code:
+                      type: Property
+                      value: '234'
+                    service_name:
+                      type: Property
+                      value: Aceras
+                    service_request_id:
+                      type: Property
+                      value: '638344'
+                    status:
+                      type: Property
+                      value: closed
+                    status_notes:
+                      type: Property
+                      value: Duplicate request.
+                    updated_datetime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2010-04-14T06:37:38-08:00'
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.IssueTracking/master/context.jsonld
+components:
+  schemas:
+    service_requests:
+      $ref: https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/model.yaml#/service_requests
