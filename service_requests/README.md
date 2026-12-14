@@ -7,7 +7,7 @@ Version: 0.1.0
 An entity of type ServiceRequest is an acceptable Open 311 service request. Such entity encompasses all the properties defined by Open 311 at POST Service Request and GET Service Request.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.IssueTracking/service_requests/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.IssueTracking/blob/master/service_requests/doc/spec.md)
 
